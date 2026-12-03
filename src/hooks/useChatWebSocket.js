@@ -5,8 +5,14 @@ import { localStorageGet } from 'utils/localStorage';
 const notificationSound = new Howl({
    src: [sound],
 });
+import { demoMode } from '../demo';
 const useWebSocket = (user, setUsers, setMessages) => {
    useEffect(() => {
+      if (demoMode) {
+         const receive = event => setMessages(prev => [...prev, event.detail]);
+         window.addEventListener('sapp-demo-message', receive);
+         return () => window.removeEventListener('sapp-demo-message', receive);
+      }
       const socket = new WebSocket(process.env.REACT_APP_WS_URL);
 
       socket.addEventListener('open', () => {
