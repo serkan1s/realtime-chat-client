@@ -8,6 +8,8 @@ import useChatDataFetch from 'hooks/useChatDataFetch';
 import AppHeader from 'core/AppHeader/AppHeader';
 import { Box, Grid } from '@mui/material';
 
+import { demoMode } from '../demo';
+
 export default function HomePage() {
    const [users, setUsers] = useState([]);
    const [messages, setMessages] = useState([]);
@@ -40,6 +42,7 @@ export default function HomePage() {
       >
          <Box ref={ref}>
             <AppHeader />
+            {demoMode && <Box sx={{textAlign:'center',p:1,fontSize:12}}>Local portfolio demo — sample users, messages stay in this browser.</Box>}
          </Box>
 
          <Grid
