@@ -9,6 +9,7 @@ import { useIntl } from 'react-intl';
 import { Howl } from 'howler';
 import React from 'react';
 import { toastError } from 'utils/toast';
+import { demoMode, sendDemoMessage } from 'demo';
 const notificationSound = new Howl({
    src: [sound],
 });
@@ -20,6 +21,7 @@ export default function SendMessage({ user, handleLogout }) {
    const handleSubmit = async (values, { resetForm }) => {
       try {
          if (values.message !== '') {
+            if (demoMode) { sendDemoMessage(values.message); resetForm(); return; }
             await fetchPostFunction(
                '/message/send',
                { username: user.username, content: values.message },
