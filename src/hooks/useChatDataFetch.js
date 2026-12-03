@@ -2,8 +2,10 @@ import { useEffect } from 'react';
 import { fetchGetFunction } from 'utils/fetchFunctions';
 import { toastError } from 'utils/toast';
 
+import { demoMode, demoUsers, demoMessages } from '../demo';
 const useChatDataGet = (user, handleLogout, setUsers, setMessages) => {
    useEffect(() => {
+      if (demoMode) { setUsers(demoUsers); setMessages(demoMessages); return; }
       const getUsers = async () => {
          try {
             const res = await fetchGetFunction('/user/getAll', user.token);
